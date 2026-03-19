@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weatherscope</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Animated Sky Background -->
+  <div class="sky-layer">
+    <div class="cloud-wrap" id="cloudWrap"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">🌤️ <span>Weatherscope</span></div>
+    <nav>
+      <a href="#search-section">Search</a>
+      <a href="#forecast-section">Forecast</a>
+      <a href="#cities-section">Cities</a>
+      <a href="#maps-section">Maps</a>
+    </nav>
+    <button id="themeToggle">🌙 Dark</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Real-Time Weather<br/><span class="accent">Anywhere on Earth</span></h1>
+      <p>Accurate forecasts, radar maps, air quality & more</p>
+    </div>
+    <div class="hero-graphic">
+      <div class="floating-icon">☀️</div>
+    </div>
+  </section>
+
+  <!-- Search Section -->
+  <section class="section" id="search-section">
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name..." autocomplete="off" />
+      <button onclick="getWeather()">Search</button>
+      <button class="btn-secondary" onclick="getMyLocation()">📍 My Location</button>
+    </div>
+
+    <!-- Weather Result Card -->
+    <div id="weatherResult" class="weather-result hidden"></div>
+
+    <!-- Weather Timing -->
+    <div class="weather-timing hidden" id="timingCard">
+      <div class="timing-item">🌅 Sunrise: <strong id="sunTime">--</strong></div>
+      <div class="timing-divider"></div>
+      <div class="timing-item">🌇 Sunset: <strong id="rainTime">--</strong></div>
+      <div class="timing-divider"></div>
+      <div class="timing-item">🕒 City Time: <strong id="clock">--</strong></div>
+    </div>
+
+    <!-- UV + Pollen Row -->
+    <div class="info-row hidden" id="infoRow">
+      <div class="info-card">
+        <h3>☀️ UV Index</h3>
+        <p id="uvIndex" class="big-value">--</p>
+        <p id="uvLabel" class="label">--</p>
+      </div>
+      <div class="info-card">
+        <h3>💧 Humidity</h3>
+        <p id="humidityVal" class="big-value">--</p>
+        <p class="label">Relative Humidity</p>
+      </div>
+      <div class="info-card">
+        <h3>🌬️ Wind</h3>
+        <p id="windVal" class="big-value">--</p>
+        <p class="label">m/s</p>
+      </div>
+      <div class="info-card">
+        <h3>🌿 Pollen</h3>
+        <p class="pollen-row">Tree: <span class="tag low">Low</span></p>
+        <p class="pollen-row">Grass: <span class="tag mod">Moderate</span></p>
+        <p class="pollen-row">Weed: <span class="tag high">High</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-Day Forecast -->
+  <section class="section" id="forecast-section">
+    <h2 class="section-title">📅 5-Day Forecast</h2>
+    <div id="forecast" class="forecast-container">
+      <p class="placeholder-text">Search a city to see its forecast</p>
+    </div>
+  </section>
+
+  <!-- Recent / Hourly -->
+  <section class="section">
+    <h2 class="section-title">🕐 Hourly Snapshot</h2>
+    <div id="pastWeather" class="forecast-container">
+      <p class="placeholder-text">Search a city to see hourly data</p>
+    </div>
+  </section>
+
+  <!-- Quick Cities -->
+  <section class="section" id="cities-section">
+    <h2 class="section-title">🌍 Major Cities</h2>
+    <div class="city-grid">
+      <div class="city-card" onclick="quickCity('Delhi')">🇮🇳 Delhi</div>
+      <div class="city-card" onclick="quickCity('London')">🇬🇧 London</div>
+      <div class="city-card" onclick="quickCity('Tokyo')">🇯🇵 Tokyo</div>
+      <div class="city-card" onclick="quickCity('New York')">🇺🇸 New York</div>
+      <div class="city-card" onclick="quickCity('Paris')">🇫🇷 Paris</div>
+      <div class="city-card" onclick="quickCity('Sydney')">🇦🇺 Sydney</div>
+      <div class="city-card" onclick="quickCity('Dubai')">🇦🇪 Dubai</div>
+      <div class="city-card" onclick="quickCity('Singapore')">🇸🇬 Singapore</div>
+    </div>
+  </section>
+
+  <!-- Maps Section -->
+  <section class="section" id="maps-section">
+    <h2 class="section-title">🛰️ Satellite Radar</h2>
+    <div class="map-frame">
+      <iframe
+        src="https://www.rainviewer.com/map.html?loc=20.59,78.96,4&oFa=1&oC=1&c=3&o=83&lm=1&layer=radar"
+        width="100%" height="420" frameborder="0" allowfullscreen
+        title="Satellite Radar">
+      </iframe>
+    </div>
+
+    
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h3>🌤️ Weatherscope</h3>
+        <p>Real-time weather powered by OpenWeatherMap API. Built for explorers everywhere.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Links</h3>
+        <a href="#search-section">Search</a>
+        <a href="#forecast-section">Forecast</a>
+        <a href="#cities-section">Cities</a>
+        <a href="#maps-section">Maps</a>
+      </div>
+      <div class="footer-col">
+        <h3>Data Sources</h3>
+        <a href="https://openweathermap.org" target="_blank">OpenWeatherMap</a>
+        <a href="https://www.rainviewer.com" target="_blank">RainViewer Radar</a>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2025 Weatherscope · Made with ☁️</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
